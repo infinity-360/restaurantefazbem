@@ -84,13 +84,13 @@ header.solido .marca img{height:38px}
 .hero-cont{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:80px 20px 130px;pointer-events:none}
 .hero-cont .btn,.hero-cont a{pointer-events:auto}
 .logo-surge{position:relative;width:clamp(120px,min(22vw,19vh),210px);margin-bottom:6px}
-.logo-surge img{position:relative;z-index:2;width:100%;filter:drop-shadow(0 12px 30px rgba(0,0,0,.55));opacity:0;transform:scale(.2) rotate(-25deg);filter:blur(16px)}
+.logo-surge img{position:relative;z-index:2;display:block;width:100%;opacity:0;transform:scale(.2) rotate(-25deg)}
 .logo-surge::before{content:"";position:absolute;left:50%;top:44%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%) scale(0);border-radius:50%;background:radial-gradient(circle,rgba(255,174,20,.55) 0%,rgba(255,174,20,.15) 40%,transparent 70%);z-index:1}
 .logo-surge::after{content:"";position:absolute;left:50%;top:44%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.3);border-radius:50%;border:3px solid var(--amarelo);opacity:0;z-index:1}
 #inicio.pronto .logo-surge img{animation:logoSurge 1.6s .5s cubic-bezier(.34,1.56,.64,1) forwards}
 #inicio.pronto .logo-surge::before{animation:brilhoSurge 2.2s .7s ease-out forwards}
 #inicio.pronto .logo-surge::after{animation:anelSurge 1.8s 1s ease-out forwards}
-@keyframes logoSurge{0%{opacity:0;transform:scale(.2) rotate(-25deg);filter:blur(16px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:blur(0) drop-shadow(0 12px 30px rgba(0,0,0,.55))}}
+@keyframes logoSurge{0%{opacity:0;transform:scale(.2) rotate(-25deg)}60%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes brilhoSurge{0%{transform:translate(-50%,-50%) scale(0);opacity:0}40%{opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:.85}}
 @keyframes anelSurge{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
 .hero-cont .tag,.hero-cont h1,.hero-cont .hero-sub,.hero-btns,.hero-dica{opacity:0;transform:translateY(30px)}
