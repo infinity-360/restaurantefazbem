@@ -593,7 +593,8 @@ footer::before{content:"";position:absolute;left:-120px;bottom:-140px;width:380p
         <span class="status" id="status"><i></i><span>Verificando...</span></span>
         <ul class="horas" id="horas">
           <li data-d="1,2,3,4,5"><span>Segunda a sexta</span><b>10h00 às 16h00</b></li>
-          <li data-d="6,0"><span>Sábado e domingo</span><b>10h00 às 14h30</b></li>
+          <li data-d="0"><span>Domingo</span><b>10h00 às 14h30</b></li>
+          <li data-d="6"><span>Sábado</span><b>Fechado</b></li>
         </ul>
         <div class="dado"><div class="bola">📍</div><div><small>Endereço</small><b>Av. Colombo, 5592 - Zona 7<br>Maringá-PR, 87030-121</b></div></div>
         <div class="dado"><div class="bola">📞</div><div><small>WhatsApp</small><b>(44) 99159-0990</b></div></div>
@@ -638,7 +639,7 @@ footer::before{content:"";position:absolute;left:-120px;bottom:-140px;width:380p
           <a data-ifood target="_blank" rel="noopener" aria-label="iFood" style="font-weight:800;font-style:italic;font-size:.7rem">iFood</a>
         </div></div>
       <div><h4>Navegue</h4><ul><li><a href="#sobre">Sobre</a></li><li><a href="#marmitas">Marmitas</a></li><li><a href="#cardapio">Cardápio</a></li><li><a href="#tour">Tour 360°</a></li><li><a href="#contato">Contato</a></li></ul></div>
-      <div><h4>Funcionamento</h4><ul><li>Seg a sex: 10h às 16h</li><li>Sáb e dom: 10h às 14h30</li><li>Av. Colombo, 5592 - Zona 7</li><li>Maringá-PR</li></ul></div>
+      <div><h4>Funcionamento</h4><ul><li>Seg a sex: 10h às 16h</li><li>Domingo: 10h às 14h30</li><li>Sábado: fechado</li><li>Av. Colombo, 5592 - Zona 7</li><li>Maringá-PR</li></ul></div>
     </div>
     <div class="dev"><span>© <span id="ano"></span> Faz Bem Restaurante e Marmitaria. Coma bem, viva melhor!</span><span>Site e tour virtual desenvolvidos por <a href="https://infinity-360.github.io/360view/" target="_blank" rel="noopener">Infinity 360</a></span></div>
   </div>
@@ -901,9 +902,12 @@ capa.onclick=()=>{if(!fr.src)fr.src=fr.dataset.src;capa.classList.add('some')};
 (function(){
   const agora=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
   const d=agora.getDay(), min=agora.getHours()*60+agora.getMinutes();
-  const fim=(d===0||d===6)?14*60+30:16*60, aberto=min>=600&&min<fim;
+  // domingo 10h–14h30, segunda a sexta 10h–16h, sábado fechado
+  const fim=d===6?0:(d===0?14*60+30:16*60), aberto=d!==6&&min>=600&&min<fim;
+  let prox='às 10h';
+  if(!aberto&&!(d!==6&&min<600)) prox=(d===5||d===6)?'domingo às 10h':'amanhã às 10h';
   const st=$('#status'); st.classList.add(aberto?'aberto':'fechado');
-  $('span',st).textContent=aberto?'Aberto agora • até '+(fim===960?'16h':'14h30'):'Fechado agora • abrimos às 10h';
+  $('span',st).textContent=aberto?'Aberto agora • até '+(fim===960?'16h':'14h30'):'Fechado agora • abrimos '+prox;
   $$('#horas li').forEach(li=>{if(li.dataset.d.split(',').includes(String(d)))li.classList.add('hoje')});
 })();
 </script>
